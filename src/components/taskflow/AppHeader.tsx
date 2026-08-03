@@ -30,8 +30,8 @@ export function AppHeader() {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-background/80 backdrop-blur-lg border-b border-border/60">
-      <div className="flex items-center justify-between gap-3">
+    <div className="px-4 sm:px-8 py-3 bg-background/80 backdrop-blur-lg border-b border-border/60">
+      <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
         {/* Left: brand */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm shadow-primary/30 shrink-0">
@@ -133,6 +133,6 @@ export function AppHeader() {
       </div>
 
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
-    </header>
+    </div>
   );
 }

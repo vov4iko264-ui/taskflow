@@ -16,19 +16,20 @@ export interface LanguageInfo {
   code: LanguageCode;
   nativeName: string;
   englishName: string;
-  flag: string;
+  /** Short 2-3 letter code shown as a text badge instead of an emoji flag. */
+  shortCode: string;
 }
 
 export const LANGUAGES: LanguageInfo[] = [
-  { code: "en", nativeName: "English", englishName: "English", flag: "🇬🇧" },
-  { code: "ru", nativeName: "Русский", englishName: "Russian", flag: "🇷🇺" },
-  { code: "uk", nativeName: "Українська", englishName: "Ukrainian", flag: "🇺🇦" },
-  { code: "be", nativeName: "Беларуская", englishName: "Belarusian", flag: "🇧🇾" },
-  { code: "kk", nativeName: "Қазақша", englishName: "Kazakh", flag: "🇰🇿" },
-  { code: "ava", nativeName: "Авар мацӀ", englishName: "Dagestani (Avar)", flag: "🏔️" },
-  { code: "ja", nativeName: "日本語", englishName: "Japanese", flag: "🇯🇵" },
-  { code: "zh", nativeName: "中文", englishName: "Chinese", flag: "🇨🇳" },
-  { code: "ko", nativeName: "한국어", englishName: "Korean", flag: "🇰🇷" },
+  { code: "en", nativeName: "English", englishName: "English", shortCode: "EN" },
+  { code: "ru", nativeName: "Русский", englishName: "Russian", shortCode: "RU" },
+  { code: "uk", nativeName: "Українська", englishName: "Ukrainian", shortCode: "UK" },
+  { code: "be", nativeName: "Беларуская", englishName: "Belarusian", shortCode: "BE" },
+  { code: "kk", nativeName: "Қазақша", englishName: "Kazakh", shortCode: "KK" },
+  { code: "ava", nativeName: "Авар мацӀ", englishName: "Dagestani (Avar)", shortCode: "AV" },
+  { code: "ja", nativeName: "日本語", englishName: "Japanese", shortCode: "JA" },
+  { code: "zh", nativeName: "中文", englishName: "Chinese", shortCode: "ZH" },
+  { code: "ko", nativeName: "한국어", englishName: "Korean", shortCode: "KO" },
 ];
 
 export type TranslationKey =
@@ -49,6 +50,14 @@ export type TranslationKey =
   | "logout"
   | "welcome"
   | "yourId"
+  | "loginById"
+  | "loginByIdTitle"
+  | "loginByIdSubtitle"
+  | "enterAccountId"
+  | "accountIdPlaceholder"
+  | "loginByIdHint"
+  | "or"
+  | "invalidId"
   // Navigation
   | "tasks"
   | "settings"
@@ -122,6 +131,14 @@ const en: TranslationDict = {
   logout: "Log out",
   welcome: "Welcome",
   yourId: "Your ID",
+  loginById: "Login by ID",
+  loginByIdTitle: "Sign in with an account ID",
+  loginByIdSubtitle: "Enter your existing account ID to access your tasks",
+  enterAccountId: "Account ID",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "Use the ID shown in your account settings.",
+  or: "or",
+  invalidId: "Please enter a valid account ID",
   tasks: "Tasks",
   settings: "Settings",
   home: "Home",
@@ -189,6 +206,14 @@ const ru: TranslationDict = {
   logout: "Выйти",
   welcome: "Добро пожаловать",
   yourId: "Ваш ID",
+  loginById: "Вход по ID",
+  loginByIdTitle: "Вход по ID аккаунта",
+  loginByIdSubtitle: "Введите ID существующего аккаунта, чтобы получить доступ к своим задачам",
+  enterAccountId: "ID аккаунта",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "Используйте ID, указанный в настройках аккаунта.",
+  or: "или",
+  invalidId: "Пожалуйста, введите корректный ID аккаунта",
   tasks: "Задачи",
   settings: "Настройки",
   home: "Главная",
@@ -256,6 +281,14 @@ const uk: TranslationDict = {
   logout: "Вийти",
   welcome: "Ласкаво просимо",
   yourId: "Ваш ID",
+  loginById: "Вхід за ID",
+  loginByIdTitle: "Вхід за ID акаунта",
+  loginByIdSubtitle: "Введіть ID наявного акаунта, щоб отримати доступ до своїх завдань",
+  enterAccountId: "ID акаунта",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "Використовуйте ID, указаний у налаштуваннях акаунта.",
+  or: "або",
+  invalidId: "Будь ласка, введіть коректний ID акаунта",
   tasks: "Завдання",
   settings: "Налаштування",
   home: "Головна",
@@ -323,6 +356,14 @@ const be: TranslationDict = {
   logout: "Выйсці",
   welcome: "Сардэчна запрашаем",
   yourId: "Ваш ID",
+  loginById: "Уваход па ID",
+  loginByIdTitle: "Уваход па ID акаўнта",
+  loginByIdSubtitle: "Увядзіце ID існуючага акаўнта, каб атрымаць доступ да сваіх задач",
+  enterAccountId: "ID акаўнта",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "Выкарыстоўвайце ID, пазначаны ў наладах акаўнта.",
+  or: "або",
+  invalidId: "Калі ласка, увядзіце карэктны ID акаўнта",
   tasks: "Задачы",
   settings: "Налады",
   home: "Галоўная",
@@ -390,6 +431,14 @@ const kk: TranslationDict = {
   logout: "Шығу",
   welcome: "Қош келдіңіз",
   yourId: "Сіздің ID-іңіз",
+  loginById: "ID бойынша кіру",
+  loginByIdTitle: "Аккаунт ID-імен кіру",
+  loginByIdSubtitle: "Бар аккаунт ID-ін енгізіп, тапсымаларыңызға қол жеткізіңіз",
+  enterAccountId: "Аккаунт ID-і",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "Аккаунт параметрлеріндегі ID-ді пайдаланыңыз.",
+  or: "немесе",
+  invalidId: "Дұрыс аккаунт ID-ін енгізіңіз",
   tasks: "Тапсымалар",
   settings: "Параметрлер",
   home: "Басты бет",
@@ -457,6 +506,14 @@ const ava: TranslationDict = {
   logout: "КъватӀиве лъугьа",
   welcome: "Терхе буса",
   yourId: "Дур ID",
+  loginById: "ID-ялъул жани лъугьин",
+  loginByIdTitle: "Аккаунт ID-ялдалъун жани лъугьин",
+  loginByIdSubtitle: "Дурего бугеб аккаунт ID кьун жани лъугьа",
+  enterAccountId: "Аккаунт ID",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "Аккаунт тӀехьязул ID хъвай.",
+  or: "яги",
+  invalidId: "Бокьараб аккаунт ID телиларо",
   tasks: "ТӀадиял",
   settings: "ТӀехьял",
   home: "ТӀоцебесеб",
@@ -524,6 +581,14 @@ const ja: TranslationDict = {
   logout: "ログアウト",
   welcome: "ようこそ",
   yourId: "あなたのID",
+  loginById: "IDでログイン",
+  loginByIdTitle: "アカウントIDでサインイン",
+  loginByIdSubtitle: "既存のアカウントIDを入力してタスクにアクセス",
+  enterAccountId: "アカウントID",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "アカウント設定に表示されているIDを使用してください。",
+  or: "または",
+  invalidId: "有効なアカウントIDを入力してください",
   tasks: "タスク",
   settings: "設定",
   home: "ホーム",
@@ -591,6 +656,14 @@ const zh: TranslationDict = {
   logout: "退出登录",
   welcome: "欢迎",
   yourId: "您的ID",
+  loginById: "通过ID登录",
+  loginByIdTitle: "使用账户ID登录",
+  loginByIdSubtitle: "输入您现有的账户ID以访问您的任务",
+  enterAccountId: "账户ID",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "使用账户设置中显示的ID。",
+  or: "或",
+  invalidId: "请输入有效的账户ID",
   tasks: "任务",
   settings: "设置",
   home: "主页",
@@ -658,6 +731,14 @@ const ko: TranslationDict = {
   logout: "로그아웃",
   welcome: "환영합니다",
   yourId: "귀하의 ID",
+  loginById: "ID로 로그인",
+  loginByIdTitle: "계정 ID로 로그인",
+  loginByIdSubtitle: "기존 계정 ID를 입력하여 작업에 액세스하세요",
+  enterAccountId: "계정 ID",
+  accountIdPlaceholder: "TF-XXXX-XXXX-XXXX",
+  loginByIdHint: "계정 설정에 표시된 ID를 사용하세요.",
+  or: "또는",
+  invalidId: "유효한 계정 ID를 입력하세요",
   tasks: "작업",
   settings: "설정",
   home: "홈",
