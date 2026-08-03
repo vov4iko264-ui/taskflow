@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Pencil, Trash2, Plus, CheckCircle2, Circle } from "lucide-react";
+import { useShallow } from "zustand/react/shallow";
 import {
   useTaskStore,
   type Task,
 } from "@/store/useTaskStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useI18n } from "@/lib/i18n/context";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -32,9 +34,22 @@ import {
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 
+// Stable empty array reference — used when an account has no tasks yet.
+// Returning a fresh [] from the selector would create a new reference on
+// every state change and trigger an infinite re-render loop.
+const EMPTY_TASKS: Task[] = [];
+
 export function TaskManager() {
   const { t } = useI18n();
-  const tasks = useTaskStore((s) => s.tasks);
+  const user = useAuthStore((s) => s.user);
+  const ownerId = user?.id ?? "";
+
+  // Per-account task list. Each account has its own isolated set of tasks.
+  // useShallow keeps the reference stable when the underlying array hasn't
+  // actually changed (avoids infinite re-render loops with empty arrays).
+  const tasks = useTaskStore(
+    useShallow((s) => s.tasksByOwner[ownerId] ?? EMPTY_TASKS)
+  );
   const filter = useTaskStore((s) => s.filter);
   const searchQuery = useTaskStore((s) => s.searchQuery);
   const addTask = useTaskStore((s) => s.addTask);
@@ -43,6 +58,14 @@ export function TaskManager() {
   const toggleTask = useTaskStore((s) => s.toggleTask);
   const setFilter = useTaskStore((s) => s.setFilter);
   const setSearchQuery = useTaskStore((s) => s.setSearchQuery);
+  const bindToAccount = useTaskStore((s) => s.bindToAccount);
+
+  // When the active account changes (login / switch user), reset the
+  // transient UI state so filters/search from the previous user don't bleed
+  // into the new account's task list.
+  useEffect(() => {
+    if (ownerId) bindToAccount();
+  }, [ownerId, bindToAccount]);
 
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -83,8 +106,8 @@ export function TaskManager() {
 
   const handleSubmitAdd = (e: FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return;
-    addTask(title, description);
+    if (!title.trim() || !ownerId) return;
+    addTask(ownerId, title, description);
     setShowAddForm(false);
     toast.success(t("taskAdded"));
   };
@@ -97,15 +120,15 @@ export function TaskManager() {
 
   const handleSubmitEdit = (e: FormEvent) => {
     e.preventDefault();
-    if (!editingTask || !editTitle.trim()) return;
-    updateTask(editingTask.id, editTitle, editDescription);
+    if (!editingTask || !editTitle.trim() || !ownerId) return;
+    updateTask(ownerId, editingTask.id, editTitle, editDescription);
     setEditingTask(null);
     toast.success(t("taskUpdated"));
   };
 
   const handleConfirmDelete = () => {
-    if (!deletingTaskId) return;
-    deleteTask(deletingTaskId);
+    if (!deletingTaskId || !ownerId) return;
+    deleteTask(ownerId, deletingTaskId);
     setDeletingTaskId(null);
     toast.success(t("taskDeleted"));
   };
@@ -188,7 +211,7 @@ export function TaskManager() {
                 <TaskCard
                   task={task}
                   onToggle={() => {
-                    toggleTask(task.id);
+                    if (ownerId) toggleTask(ownerId, task.id);
                   }}
                   onEdit={() => handleOpenEdit(task)}
                   onDelete={() => setDeletingTaskId(task.id)}

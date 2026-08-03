@@ -12,6 +12,12 @@ export interface User {
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
+  /**
+   * Known accounts keyed by username (lowercased). This lets a returning user
+   * pick up their existing task list instead of being issued a new ID every
+   * time they sign in.
+   */
+  accountsByUsername: Record<string, User>;
   login: (username: string) => User;
   logout: () => void;
 }
@@ -29,16 +35,31 @@ function generateUserId(): string {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       isAuthenticated: false,
+      accountsByUsername: {},
       login: (username: string) => {
-        const user: User = {
+        const trimmed = username.trim() || "Guest";
+        const key = trimmed.toLowerCase();
+
+        // Reuse an existing account if we've seen this username before —
+        // that way the user keeps the same ID (and the same task list).
+        const existing = get().accountsByUsername[key];
+        const user: User = existing ?? {
           id: generateUserId(),
-          username: username.trim() || "Guest",
+          username: trimmed,
           createdAt: new Date().toISOString(),
         };
-        set({ user, isAuthenticated: true });
+
+        set((state) => ({
+          user,
+          isAuthenticated: true,
+          accountsByUsername: {
+            ...state.accountsByUsername,
+            [key]: user,
+          },
+        }));
         return user;
       },
       logout: () => set({ user: null, isAuthenticated: false }),
