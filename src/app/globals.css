@@ -312,91 +312,22 @@
   background-color: var(--primary);
 }
 
-/* === Smooth modal animations === */
+/* === Smooth modal animations ===
+   We use tailwindcss-animate's default enter/exit animations (fade + zoom)
+   by NOT overriding them. The custom keyframes below were causing a
+   flicker-on-close issue because they competed with the tailwindcss-animate
+   variables on the same element. */
 
-/* Full-screen dialog: slides down from the top (like it's dropping from the
-   settings button in the header). Uses `transform` for the slide so it
-   doesn't conflict with the `translate: none` override above. */
-@keyframes fullscreen-slide-down-in {
-  from {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes fullscreen-slide-down-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-}
-.full-screen-dialog[data-state="open"] {
-  animation: fullscreen-slide-down-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.full-screen-dialog[data-state="closed"] {
-  animation: fullscreen-slide-down-out 0.3s cubic-bezier(0.4, 0, 1, 1) !important;
+/* Full-screen dialog: disable the default scale (zoom-in-95) which makes a
+   full-screen dialog "pop" awkwardly. Keep the fade. */
+.full-screen-dialog {
+  --tw-enter-scale: 1 !important;
+  --tw-exit-scale: 1 !important;
 }
 
-/* Centered modals (Add/Edit/Delete/LoginById): scale up + slight rise,
-   giving a "growing from the button" feel. */
-@keyframes smooth-modal-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.92) translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-@keyframes smooth-modal-exit {
-  from {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.95) translateY(8px);
-  }
-}
-.smooth-modal[data-state="open"] {
-  animation: smooth-modal-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.smooth-modal[data-state="closed"] {
-  animation: smooth-modal-exit 0.2s cubic-bezier(0.4, 0, 1, 1) !important;
-}
-
-/* Overlay: slightly slower fade for a more luxurious feel */
-@keyframes smooth-overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes smooth-overlay-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-[data-slot="dialog-overlay"][data-state="open"] {
-  animation: smooth-overlay-in 0.35s ease-out !important;
-}
-[data-slot="dialog-overlay"][data-state="closed"] {
-  animation: smooth-overlay-out 0.25s ease-in !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .full-screen-dialog[data-state="open"],
-  .full-screen-dialog[data-state="closed"],
-  .smooth-modal[data-state="open"],
-  .smooth-modal[data-state="closed"],
-  [data-slot="dialog-overlay"][data-state="open"],
-  [data-slot="dialog-overlay"][data-state="closed"] {
-    animation: none !important;
-  }
+/* Overlay: fade only, no zoom */
+[data-slot="dialog-overlay"] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
 }
 
