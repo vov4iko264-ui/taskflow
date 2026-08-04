@@ -77,7 +77,7 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="h-dvh overflow-hidden flex items-center justify-center p-4 sm:p-6 relative">
+    <div className="h-full w-full overflow-hidden flex items-center justify-center p-4 sm:p-6 relative">
       <AnimatedBackground />
 
       <motion.div

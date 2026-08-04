@@ -28,22 +28,23 @@ export default function Home() {
 
   if (!hydrated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="fixed inset-0 flex items-center justify-center bg-black overflow-hidden">
         <div className="w-10 h-10 rounded-full border-2 border-primary border-t-transparent animate-spin" />
       </div>
     );
   }
 
   return (
-    <>
+    <div className="fixed inset-0 overflow-hidden">
       {/* App / Login underneath — splash overlays on top */}
       <AnimatePresence mode="wait">
         {isAuthenticated ? (
           <motion.div
             key="app"
+            className="absolute inset-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: splashDone ? 1 : 0 }}
-            exit={{ opacity: 0, scale: 0.98 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
           >
             <TaskApp />
@@ -51,9 +52,10 @@ export default function Home() {
         ) : (
           <motion.div
             key="login"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: splashDone ? 1 : 0, y: splashDone ? 0 : 12 }}
-            exit={{ opacity: 0, y: -12 }}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: splashDone ? 1 : 0 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
           >
             <LoginScreen />
@@ -63,6 +65,6 @@ export default function Home() {
 
       {/* Splash overlay — fades out to reveal the app */}
       {!splashDone && <SplashScreen onComplete={() => setSplashDone(true)} />}
-    </>
+    </div>
   );
 }

@@ -6,7 +6,7 @@ import { AnimatedBackground } from "./AnimatedBackground";
 
 export function TaskApp() {
   return (
-    <div className="h-dvh flex flex-col overflow-hidden relative">
+    <div className="h-full w-full flex flex-col overflow-hidden relative">
       {/* Background — fixed to viewport, doesn't scroll */}
       <AnimatedBackground variant="fixed" />
 
