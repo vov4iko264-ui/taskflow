@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { LogOut, Settings, Sun, Moon, CheckCircle2 } from "lucide-react";
+import { LogOut, Settings, Sun, Moon, CheckCircle2, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
@@ -14,16 +13,18 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { SettingsDialog } from "./SettingsDialog";
 
-export function AppHeader() {
+interface AppHeaderProps {
+  settingsOpen: boolean;
+  onToggleSettings: () => void;
+}
+
+export function AppHeader({ settingsOpen, onToggleSettings }: AppHeaderProps) {
   const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const theme = useSettingsStore((s) => s.theme);
   const toggleTheme = useSettingsStore((s) => s.toggleTheme);
-
-  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const initials = (user?.username ?? "U")
     .slice(0, 2)
@@ -31,7 +32,7 @@ export function AppHeader() {
 
   return (
     <div className="px-4 sm:px-8 py-3 bg-background/80 backdrop-blur-lg border-b border-border/60">
-      <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div className="w-full flex items-center justify-between gap-3">
         {/* Left: brand */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm shadow-primary/30 shrink-0">
@@ -108,15 +109,26 @@ export function AppHeader() {
             </Tooltip>
           </TooltipProvider>
 
-          {/* Settings */}
+          {/* Settings toggle — icon swaps between Settings and X */}
           <Button
-            variant="ghost"
+            variant={settingsOpen ? "default" : "ghost"}
             size="icon"
-            onClick={() => setSettingsOpen(true)}
+            onClick={onToggleSettings}
             className="rounded-xl"
             aria-label={t("settings")}
           >
-            <Settings className="w-5 h-5" />
+            <motion.span
+              key={settingsOpen ? "open" : "closed"}
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              transition={{ duration: 0.2 }}
+            >
+              {settingsOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Settings className="w-5 h-5" />
+              )}
+            </motion.span>
           </Button>
 
           {/* Logout */}
@@ -131,8 +143,6 @@ export function AppHeader() {
           </Button>
         </div>
       </div>
-
-      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
     </div>
   );
 }
