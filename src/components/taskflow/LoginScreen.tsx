@@ -182,7 +182,7 @@ export function LoginScreen() {
 
       {/* Login-by-ID dialog */}
       <Dialog open={showIdDialog} onOpenChange={setShowIdDialog}>
-        <DialogContent className="sm:max-w-[460px]">
+        <DialogContent className="sm:max-w-[460px] smooth-modal">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <KeyRound className="w-5 h-5 text-primary" />

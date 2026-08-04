@@ -224,7 +224,7 @@ export function TaskManager() {
 
       {/* Add dialog */}
       <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
-        <DialogContent className="sm:max-w-[480px]">
+        <DialogContent className="sm:max-w-[480px] smooth-modal">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Plus className="w-5 h-5 text-primary" />
@@ -276,7 +276,7 @@ export function TaskManager() {
         open={!!editingTask}
         onOpenChange={(o) => !o && setEditingTask(null)}
       >
-        <DialogContent className="sm:max-w-[480px]">
+        <DialogContent className="sm:max-w-[480px] smooth-modal">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Pencil className="w-5 h-5 text-primary" />
@@ -327,7 +327,7 @@ export function TaskManager() {
         open={!!deletingTaskId}
         onOpenChange={(o) => !o && setDeletingTaskId(null)}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="smooth-modal">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteTask")}</AlertDialogTitle>
             <AlertDialogDescription>

@@ -68,9 +68,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
         className="full-screen-dialog"
         showCloseButton={false}
         style={{
-          // Override the default centered translate to pin the dialog to (0,0).
+          // Override Tailwind 4's `translate` property (used for centering).
+          // Do NOT override `transform` — the slide-down animation needs it.
           translate: "none",
-          transform: "none",
           top: "0px",
           left: "0px",
         }}
